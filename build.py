@@ -58,7 +58,7 @@ def L(d, lang):
 def layout(lang, title, desc, body, alt_path, canonical_path, page_class="", noindex=False):
     t = I18N[lang]
     other = [x for x in LANGS if x != lang][0]
-    nav = (f'<a href="{url(lang)}">{t["home"]}</a><a href="{url(lang, "apps")}">{t["apps"]}</a>'
+    nav = (f'<a href="{url(lang, "apps", APPS[0]["id"], "support")}">{t["support"]}</a><a href="{url(lang, "apps", APPS[0]["id"], "privacy")}">{t["privacy"]}</a>'
            f'<a href="{alt_path[other]}" lang="{other}" hreflang="{other}" aria-label="{E(t["other_lang_label"])}" class="lang">{I18N[other]["lang_name"]}</a>')
     alts = "".join(f'<link rel="alternate" hreflang="{x}" href="{BASE}{alt_path[x]}">' for x in LANGS) if BASE else ""
     canon = f'<link rel="canonical" href="{BASE}{canonical_path}">' if BASE else ""
@@ -68,9 +68,9 @@ def layout(lang, title, desc, body, alt_path, canonical_path, page_class="", noi
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="theme-color" content="#331409">{robots}{canon}{alts}
 <link rel="stylesheet" href="{PREFIX}/style.css"><link rel="icon" type="image/png" href="{PREFIX}/assets/chilipir-icon.png"><link rel="apple-touch-icon" href="{PREFIX}/assets/apple-touch-icon.png"></head>
 <body class="{page_class}"><a class="skip" href="#main">{t["skip"]}</a>
-<header><div class="bar"><a class="brand" href="{url(lang)}">{E(DEV)}</a><nav aria-label="{E(t["nav"])}">{nav}</nav></div></header>
+<header><div class="bar"><a class="brand" href="{url(lang)}">{E(APPS[0]["name"])}</a><nav aria-label="{E(t["nav"])}">{nav}</nav></div></header>
 <main id="main">{body}</main>
-<footer><div class="bar"><span>© {YEAR} {E(DEV)}. {t["legal"]}</span><span><a href="mailto:{E(MAIL)}">{E(MAIL)}</a></span></div></footer></body></html>'''
+<footer><div class="bar"><span>© {YEAR} {E(DEV)}. {t["legal"]}</span><span><a href="{url(lang, "apps", APPS[0]["id"], "privacy")}">{t["privacy"]}</a> · <a href="mailto:{E(MAIL)}">{E(MAIL)}</a></span></div></footer></body></html>'''
 
 
 def md_to_html(md):
@@ -124,11 +124,6 @@ def app_card(app, lang):
 
 for lang in LANGS:
     t = I18N[lang]
-    # Ana sayfa
-    body = (f'<section class="hero"><h1>{E(DEV)}</h1><p class="lead">{E(L(SITE["tagline"], lang))}</p></section>'
-            f'<section><p>{E(L(SITE["about"], lang))}</p></section>'
-            f'<section><h2>{t["apps_title"]}</h2>{"".join(app_card(a, lang) for a in APPS)}</section>')
-    write(f"{lang}/index.html", layout(lang, f"{DEV}", t["home_meta"], body, alt(), url(lang)))
     # Uygulamalar
     body = f'<h1>{t["apps_title"]}</h1><p class="lead">{t["apps_lead"]}</p>' + "".join(app_card(a, lang) for a in APPS)
     write(f"{lang}/apps/index.html", layout(lang, f'{t["apps_title"]} – {DEV}', t["apps_lead"], body, alt("apps"), url(lang, "apps")))
@@ -144,6 +139,8 @@ for lang in LANGS:
                 f'<section class="links"><a class="btn alt" href="{url(lang, "apps", aid, "support")}">{t["support"]}</a> '
                 f'<a class="btn alt" href="{url(lang, "apps", aid, "privacy")}">{t["privacy"]}</a></section>')
         write(f"{lang}/apps/{aid}/index.html", layout(lang, f'{name} – {L(app["tagline"], lang)}', L(app["summary"], lang), body, alt("apps", aid), url(lang, "apps", aid)))
+        if aid == APPS[0]["id"]:  # ana sayfa = tek uygulamanın sayfası (geliştirici tanıtımı yok)
+            write(f"{lang}/index.html", layout(lang, f'{name} – {L(app["tagline"], lang)}', L(app["summary"], lang), body, alt(), url(lang)))
         # Destek
         faq = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in L(app["faq"], lang))
         topics = "".join(f"<li>{E(x)}</li>" for x in t["topic_list"])
@@ -165,9 +162,9 @@ for lang in LANGS:
         write(f"{lang}/apps/{aid}/privacy/index.html", layout(lang, f'{name} – {t["privacy"]}', f'{name} {t["privacy"]}', body, alt("apps", aid, "privacy"), url(lang, "apps", aid, "privacy")))
 
 # Kök: dil seçici
-root = f'''<!DOCTYPE html><html lang="{DEF}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(DEV)}</title>
-<meta name="description" content="{E(I18N[DEF]["home_meta"])}"><meta name="theme-color" content="#331409"><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="{PREFIX}/style.css"><link rel="icon" type="image/png" href="{PREFIX}/assets/chilipir-icon.png"></head>
-<body class="chooser"><main id="main"><h1>{E(DEV)}</h1><p class="lead">{E(L(SITE["tagline"], DEF))}</p><p>{"".join(f'<a class="btn" href="{url(x)}" lang="{x}">{I18N[x]["lang_name"]}</a> ' for x in LANGS)}</p></main></body></html>'''
+root = f'''<!DOCTYPE html><html lang="{DEF}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(APPS[0]["name"])}</title>
+<meta name="description" content="{E(L(APPS[0]["summary"], DEF))}"><meta name="theme-color" content="#331409"><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="{PREFIX}/style.css"><link rel="icon" type="image/png" href="{PREFIX}/assets/chilipir-icon.png"></head>
+<body class="chooser"><main id="main"><h1>{E(APPS[0]["name"])}</h1><p>{"".join(f'<a class="btn" href="{url(x)}" lang="{x}">{I18N[x]["lang_name"]}</a> ' for x in LANGS)}</p></main></body></html>'''
 write("index.html", root)
 write("404.html", f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404 – Page not found</title><meta name="description" content="Page not found."><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#331409"><style>body{{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#331409;color:#fef0db;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:center}}h1{{font-size:3rem;margin:0 0 .5rem;color:#fcc238}}p{{margin:0;color:#fef0db}}</style></head><body><main id="main"><h1>404</h1><p>Page not found.</p></main></body></html>''')  # kökte nötr 404: ad/e-posta/bağ yok
 write("app-ads.txt", "\n".join(SITE["admob_app_ads_lines"]) + "\n")
