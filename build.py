@@ -70,7 +70,7 @@ def layout(lang, title, desc, body, alt_path, canonical_path, page_class="", noi
 <body class="{page_class}"><a class="skip" href="#main">{t["skip"]}</a>
 <header><div class="bar"><a class="brand" href="{url(lang)}">{E(APPS[0]["name"])}</a><nav aria-label="{E(t["nav"])}">{nav}</nav></div></header>
 <main id="main">{body}</main>
-<footer><div class="bar"><span>© {YEAR} {E(DEV)}. {t["legal"]}</span><span><a href="{url(lang, "apps", APPS[0]["id"], "privacy")}">{t["privacy"]}</a> · <a href="mailto:{E(MAIL)}">{E(MAIL)}</a></span></div></footer></body></html>'''
+<footer><div class="bar"><span></span><span><a href="{url(lang, "apps", APPS[0]["id"], "privacy")}">{t["privacy"]}</a> · <a href="mailto:{E(MAIL)}">{E(MAIL)}</a></span></div></footer></body></html>'''
 
 
 def md_to_html(md):
