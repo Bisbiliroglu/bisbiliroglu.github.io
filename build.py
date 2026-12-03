@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Statik site üreticisi. Yalnız Python standart kütüphanesi; JS yok, izleme yok.
+
+  python3 build.py            -> YAYIN modu: eksik ayar/yer tutucu varsa DURUR, çıktı docs/ (GitHub Pages kaynağı)
+  python3 build.py --preview  -> ÖNİZLEME: örnek değerlerle preview/ dizinine (git dışı), ekran görüntüleri için
+
+Ayarlar: src/site.json (geliştirici, iletişim, telif yılı, base_url) ve src/apps/<id>/app.json.
+"""
+import html, json, re, shutil, sys, pathlib
+
+R = pathlib.Path(__file__).resolve().parent
+SRC = R / "src"
+PREVIEW = "--preview" in sys.argv
+OUT = R / ("preview" if PREVIEW else "docs")
+
+SITE = json.loads((SRC / "site.json").read_text())
+I18N = json.loads((SRC / "i18n.json").read_text())
+LANGS = SITE["languages"]
+DEF = SITE["default_language"]
+APPS = [json.loads(p.read_text()) for p in sorted((SRC / "apps").glob("*/app.json"))]
+
+if PREVIEW:  # yalnız yerel önizleme; yayın modunda KULLANILMAZ
+    SITE.setdefault("_p", True)
+    for k, v in {"developer_name": "Studio Name", "contact_email": "contact@example.com",
+                 "privacy_effective_date": "1 January 2027", "base_url": "https://example.github.io"}.items():
+        SITE[k] = SITE.get(k) or v
+
+if OUT.name in ("docs", "preview") and OUT.parent == R and OUT.exists():
+    shutil.rmtree(OUT)  # eski dosya kalmasın (tekrarlanabilir üretim)
+
+errors = []
+if not PREVIEW:
+    for k in ("developer_name", "contact_email", "base_url", "privacy_effective_date"):
+        if not SITE.get(k):
+            errors.append(f"site.json: '{k}' boş (kullanıcı onaylı değer gerekli)")
+    if not SITE.get("privacy_approved"):
+        errors.append("site.json: privacy_approved=false (gizlilik politikaları kullanıcı incelemesinden geçmedi)")
+if errors:
+    print("YAYIN BUILD'İ DURDURULDU:\n - " + "\n - ".join(errors)); sys.exit(2)
+
+BASE = (SITE.get("base_url") or "").rstrip("/")
+DEV = SITE["developer_name"]
+MAIL = SITE["contact_email"]
+YEAR = SITE["copyright_year"]
+E = html.escape
+
+
+def url(lang, *parts):
+    p = "/".join(["", lang] + [x for x in parts if x]) + "/"
+    return p
+
+
+def L(d, lang):
+    return d[lang]
+
+
+def layout(lang, title, desc, body, alt_path, canonical_path, page_class="", noindex=False):
+    t = I18N[lang]
+    other = [x for x in LANGS if x != lang][0]
+    nav = (f'<a href="{url(lang)}">{t["home"]}</a><a href="{url(lang, "apps")}">{t["apps"]}</a>'
+           f'<a href="{alt_path[other]}" lang="{other}" hreflang="{other}" aria-label="{E(t["other_lang_label"])}" class="lang">{I18N[other]["lang_name"]}</a>')
+    alts = "".join(f'<link rel="alternate" hreflang="{x}" href="{BASE}{alt_path[x]}">' for x in LANGS) if BASE else ""
+    canon = f'<link rel="canonical" href="{BASE}{canonical_path}">' if BASE else ""
+    robots = '<meta name="robots" content="noindex">' if noindex else ""
+    return f'''<!DOCTYPE html>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="theme-color" content="#331409">{robots}{canon}{alts}
+<link rel="stylesheet" href="/style.css"><link rel="icon" type="image/png" href="/assets/chilipir-icon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"></head>
+<body class="{page_class}"><a class="skip" href="#main">{t["skip"]}</a>
+<header><div class="bar"><a class="brand" href="{url(lang)}">{E(DEV)}</a><nav aria-label="{E(t["nav"])}">{nav}</nav></div></header>
+<main id="main">{body}</main>
+<footer><div class="bar"><span>© {YEAR} {E(DEV)}. {t["legal"]}</span><span><a href="mailto:{E(MAIL)}">{E(MAIL)}</a></span></div></footer></body></html>'''
+
+
+def md_to_html(md):
+    out, ul = [], False
+    def inline(s):
+        s = E(s)
+        s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+        return re.sub(r"(https?://[^\s<)]+[^\s<).,;:])", r'<a href="\1" rel="noopener">\1</a>', s)
+    for line in md.splitlines():
+        if not line.strip():
+            if ul: out.append("</ul>"); ul = False
+            continue
+        if line.startswith("# "): out.append(f"<h1>{inline(line[2:])}</h1>")
+        elif line.startswith("## "): out.append(f"<h2>{inline(line[3:])}</h2>")
+        elif line.startswith("- "):
+            if not ul: out.append("<ul>"); ul = True
+            out.append(f"<li>{inline(line[2:])}</li>")
+        else:
+            if ul: out.append("</ul>"); ul = False
+            out.append(f"<p>{inline(line)}</p>")
+    if ul: out.append("</ul>")
+    return "\n".join(out)
+
+
+def write(rel, content):
+    p = OUT / rel
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(content)
+
+
+def alt(*parts):
+    return {x: url(x, *parts) for x in LANGS}
+
+
+def badge(app, lang):
+    t = I18N[lang]
+    if app.get("store_url"):
+        return f'<a class="btn" href="{E(app["store_url"])}" rel="noopener">{t["on_store"]}</a>'
+    return f'<span class="pill" role="status">{t["coming_soon"]}</span>'
+
+
+def app_card(app, lang):
+    t = I18N[lang]
+    return (f'<article class="card app"><img src="/{app["icon"]}" width="96" height="96" alt="{E(app["name"])} icon">'
+            f'<div><h3><a href="{url(lang, "apps", app["id"])}">{E(app["name"])}</a></h3><p>{E(L(app["tagline"], lang))}</p>'
+            f'<p class="muted">{E(L(app["summary"], lang))}</p><p>{badge(app, lang)}</p></div></article>')
+
+
+for lang in LANGS:
+    t = I18N[lang]
+    # Ana sayfa
+    body = (f'<section class="hero"><h1>{E(DEV)}</h1><p class="lead">{E(L(SITE["tagline"], lang))}</p></section>'
+            f'<section><p>{E(L(SITE["about"], lang))}</p></section>'
+            f'<section><h2>{t["apps_title"]}</h2>{"".join(app_card(a, lang) for a in APPS)}</section>')
+    write(f"{lang}/index.html", layout(lang, f"{DEV}", t["home_meta"], body, alt(), url(lang)))
+    # Uygulamalar
+    body = f'<h1>{t["apps_title"]}</h1><p class="lead">{t["apps_lead"]}</p>' + "".join(app_card(a, lang) for a in APPS)
+    write(f"{lang}/apps/index.html", layout(lang, f'{t["apps_title"]} – {DEV}', t["apps_lead"], body, alt("apps"), url(lang, "apps")))
+    for app in APPS:
+        aid, name = app["id"], app["name"]
+        feats = "".join(f"<li><h3>{E(h)}</h3><p>{E(d)}</p></li>" for h, d in L(app["features"], lang))
+        notes = "".join(f"<li>{E(n)}</li>" for n in L(app["notes"], lang))
+        body = (f'<section class="hero app-hero"><img src="/{app["icon"]}" width="128" height="128" alt="{E(name)} icon">'
+                f'<div><h1>{E(name)}</h1><p class="lead">{E(L(app["tagline"], lang))}</p><p>{badge(app, lang)}</p></div></section>'
+                f'<section><p>{E(L(app["lead"], lang))}</p></section>'
+                f'<section><h2>{t["features"]}</h2><ul class="features">{feats}</ul></section>'
+                f'<section><h2>{t["good_to_know"]}</h2><ul>{notes}</ul><p>{E(L(app["languages"], lang))}</p></section>'
+                f'<section class="links"><a class="btn alt" href="{url(lang, "apps", aid, "support")}">{t["support"]}</a> '
+                f'<a class="btn alt" href="{url(lang, "apps", aid, "privacy")}">{t["privacy"]}</a></section>')
+        write(f"{lang}/apps/{aid}/index.html", layout(lang, f'{name} – {L(app["tagline"], lang)}', L(app["summary"], lang), body, alt("apps", aid), url(lang, "apps", aid)))
+        # Destek
+        faq = "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in L(app["faq"], lang))
+        topics = "".join(f"<li>{E(x)}</li>" for x in t["topic_list"])
+        body = (f'<h1>{E(name)} – {t["support_title"]}</h1><p class="lead">{t["support_lead"]}</p>'
+                f'<section class="card"><h2>{t["contact"]}</h2><p><a class="btn" href="mailto:{E(MAIL)}?subject={E(name)}">{t["email_us"]}: {E(MAIL)}</a></p>'
+                f'<p>{t["topics"]}:</p><ul>{topics}</ul></section><section><h2>{t["faq"]}</h2>{faq}</section>'
+                f'<p><a href="{url(lang, "apps", aid)}">← {t["back_to"]} {E(name)}</a> · <a href="{url(lang, "apps", aid, "privacy")}">{t["privacy"]}</a></p>')
+        write(f"{lang}/apps/{aid}/support/index.html", layout(lang, f'{name} – {t["support_title"]}', t["support_lead"], body, alt("apps", aid, "support"), url(lang, "apps", aid, "support")))
+        # Gizlilik
+        md = (SRC / "apps" / aid / f"privacy.{lang}.md").read_text()
+        la = f"\n{SITE['legal_address']}" if SITE.get("legal_address") else ""
+        vals = {"developer_name": DEV, "contact_email": MAIL, "privacy_effective_date": SITE["privacy_effective_date"], "legal_address_suffix": f" · {SITE['legal_address']}" if SITE.get("legal_address") else ""}
+        for k, v in vals.items():
+            md = md.replace("{{" + k + "}}", v)
+        if "{{" in md or re.search(r"\[[^\]]+\]", md):
+            if not PREVIEW:
+                print("YAYIN BUILD'İ DURDURULDU: gizlilik metninde çözülmemiş yer tutucu", aid, lang); sys.exit(2)
+        body = f'<article class="policy">{md_to_html(md)}</article><p><a href="{url(lang, "apps", aid, "support")}">{t["support"]}</a></p>'
+        write(f"{lang}/apps/{aid}/privacy/index.html", layout(lang, f'{name} – {t["privacy"]}', f'{name} {t["privacy"]}', body, alt("apps", aid, "privacy"), url(lang, "apps", aid, "privacy")))
+
+# Kök: dil seçici
+root = f'''<!DOCTYPE html><html lang="{DEF}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(DEV)}</title>
+<meta name="description" content="{E(I18N[DEF]["home_meta"])}"><meta name="theme-color" content="#331409"><link rel="stylesheet" href="/style.css"><link rel="icon" type="image/png" href="/assets/chilipir-icon.png"></head>
+<body class="chooser"><main id="main"><h1>{E(DEV)}</h1><p class="lead">{E(L(SITE["tagline"], DEF))}</p><p>{"".join(f'<a class="btn" href="{url(x)}" lang="{x}">{I18N[x]["lang_name"]}</a> ' for x in LANGS)}</p></main></body></html>'''
+write("index.html", root)
+write("404.html", layout(DEF, I18N[DEF]["page_not_found"], I18N[DEF]["not_found_text"], f'<h1>{I18N[DEF]["page_not_found"]}</h1><p>{I18N[DEF]["not_found_text"]}</p><p><a href="{url(DEF)}">{I18N[DEF]["home"]}</a></p>', alt(), url(DEF), noindex=True))
+write("app-ads.txt", "\n".join(SITE["admob_app_ads_lines"]) + "\n")
+write("robots.txt", "User-agent: *\nAllow: /\n" + (f"Sitemap: {BASE}/sitemap.xml\n" if BASE else ""))
+if BASE:
+    urls = ["/"] + [p for lang in LANGS for p in [url(lang), url(lang, "apps")] + [url(lang, "apps", a["id"], s) if s else url(lang, "apps", a["id"]) for a in APPS for s in ("", "support", "privacy")]]
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+for p in (SRC / "static").rglob("*"):
+    if p.is_file():
+        d = OUT / p.relative_to(SRC / "static"); d.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(p, d)
+print(("ÖNİZLEME" if PREVIEW else "YAYIN"), "üretildi ->", OUT.name, "|", sum(1 for _ in OUT.rglob("*.html")), "html")

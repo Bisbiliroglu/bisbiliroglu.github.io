@@ -1,0 +1,30 @@
+{
+  "en": {
+    "lang_name": "English", "home": "Home", "apps": "Apps", "support": "Support", "privacy": "Privacy Policy",
+    "skip": "Skip to content", "nav": "Main navigation", "lang_switch": "Türkçe",
+    "apps_title": "Games and apps", "apps_lead": "Everything we have made so far.",
+    "view": "View", "coming_soon": "Coming soon on the App Store", "on_store": "Download on the App Store",
+    "features": "What you can do", "good_to_know": "Good to know", "faq": "Frequently asked questions",
+    "support_title": "Support", "support_lead": "Questions, bug reports, suggestions or privacy requests: write to us and we will get back to you.",
+    "contact": "Contact", "email_us": "Email", "topics": "What you can write to us about",
+    "topic_list": ["Bug reports", "General support", "Suggestions", "Privacy requests"],
+    "privacy_for": "Privacy Policy", "all_apps": "All apps", "back_to": "Back to", "platform": "Platform",
+    "page_not_found": "Page not found", "not_found_text": "The page you are looking for does not exist.",
+    "legal": "All rights reserved.", "other_lang_label": "Switch to Turkish", "last_updated": "Effective date",
+    "home_meta": "Independent game developer. Small, carefully made mobile games."
+  },
+  "tr": {
+    "lang_name": "Türkçe", "home": "Ana sayfa", "apps": "Uygulamalar", "support": "Destek", "privacy": "Gizlilik Politikası",
+    "skip": "İçeriğe geç", "nav": "Ana gezinme", "lang_switch": "English",
+    "apps_title": "Oyunlar ve uygulamalar", "apps_lead": "Şimdiye kadar yaptığımız her şey.",
+    "view": "İncele", "coming_soon": "Yakında App Store'da", "on_store": "App Store'dan indir",
+    "features": "Neler yapabilirsin", "good_to_know": "Bilmen gerekenler", "faq": "Sık sorulan sorular",
+    "support_title": "Destek", "support_lead": "Soru, hata bildirimi, öneri veya gizlilik talepleri için bize yaz, dönüş yapalım.",
+    "contact": "İletişim", "email_us": "E-posta", "topics": "Bize yazabileceğin konular",
+    "topic_list": ["Hata bildirimi", "Genel destek", "Öneriler", "Gizlilik talepleri"],
+    "privacy_for": "Gizlilik Politikası", "all_apps": "Tüm uygulamalar", "back_to": "Geri dön:", "platform": "Platform",
+    "page_not_found": "Sayfa bulunamadı", "not_found_text": "Aradığın sayfa mevcut değil.",
+    "legal": "Tüm hakları saklıdır.", "other_lang_label": "İngilizceye geç", "last_updated": "Yürürlük tarihi",
+    "home_meta": "Bağımsız oyun geliştiricisi. Küçük, özenle yapılmış mobil oyunlar."
+  }
+}

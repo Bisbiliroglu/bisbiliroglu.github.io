@@ -1,0 +1,64 @@
+{
+  "id": "chilipir",
+  "name": "Chilipir",
+  "status": "coming_soon",
+  "store_url": null,
+  "icon": "assets/chilipir-icon-512.png",
+  "platform": {"en": "iPhone", "tr": "iPhone"},
+  "tagline": {
+    "en": "Haggle. Appraise. Deal.",
+    "tr": "Pazarlık et. Değerle. Anlaş."
+  },
+  "summary": {
+    "en": "Run a second-hand shop, read every customer and decide: take the deal or push your luck?",
+    "tr": "İkinci el bir dükkân işlet, her müşteriyi oku ve karar ver: anlaşmayı kabul mü, şansını zorlamak mı?"
+  },
+  "lead": {
+    "en": "Chilipir is a haggling game where every customer is a puzzle. Buy low, sell high and learn to read the person across the counter.",
+    "tr": "Chilipir, her müşterinin bir bulmaca olduğu bir pazarlık oyunudur. Ucuza al, pahalıya sat ve tezgâhın karşısındaki kişiyi okumayı öğren."
+  },
+  "features": {
+    "en": [
+      ["Haggle for every price", "Make offers, watch the reactions and decide when to take the deal and when to PUSH. Push too hard and the customer may walk away."],
+      ["Appraise with care", "Condition, authenticity and market value are never handed to you. Inspect each item and avoid the fakes."],
+      ["Grow your shop", "Pay the weekly rent, build your reputation, sharpen your skills and unlock achievements."],
+      ["Play your way", "Free to play, single-player, short sessions, 12 languages. No account needed."]
+    ],
+    "tr": [
+      ["Her fiyat için pazarlık et", "Teklif ver, tepkileri izle; ne zaman anlaşacağına, ne zaman PUSH yapacağına karar ver. Fazla zorlarsan müşteri gidebilir."],
+      ["Dikkatle değerle", "Durum, orijinallik ve piyasa değeri sana hazır verilmez. Eşyayı incele, sahtelerden kaçın."],
+      ["Dükkânını büyüt", "Haftalık kirayı öde, itibar kazan, becerilerini geliştir ve başarımları aç."],
+      ["Senin tarzında oyna", "Ücretsiz, tek oyunculu, kısa oturumlar, 12 dil. Hesap gerekmez."]
+    ]
+  },
+  "notes": {
+    "en": ["Free to play with no in-app purchases.", "No real-money gambling and no real-money prizes: all money in the game is make-believe.", "An optional rewarded video ad can refill your energy when you choose to watch one. There are no banner or forced ads."],
+    "tr": ["Ücretsizdir, uygulama içi satın alma yoktur.", "Gerçek para ile şans oyunu ve gerçek para ödülü yoktur: oyundaki tüm para hayalidir.", "Sen izlemeyi seçtiğinde, isteğe bağlı ödüllü video reklam enerjini doldurabilir. Banner ya da zorunlu reklam yoktur."]
+  },
+  "languages": {
+    "en": "Available in 12 languages: Turkish, English, Simplified and Traditional Chinese, Japanese, Korean, Brazilian Portuguese, Spanish (Latin America and Spain), German, French and Italian.",
+    "tr": "12 dilde: Türkçe, İngilizce, Basitleştirilmiş ve Geleneksel Çince, Japonca, Korece, Brezilya Portekizcesi, İspanyolca (Latin Amerika ve İspanya), Almanca, Fransızca ve İtalyanca."
+  },
+  "faq": {
+    "en": [
+      ["Do I need an account to play?", "No. There is no account, sign-up or login. Your progress is saved on your device."],
+      ["Is the game paid?", "No. Chilipir is free and has no in-app purchases. It shows an optional rewarded video ad only if you choose to watch one."],
+      ["What can I do when my energy runs out?", "Each customer interview uses 1 energy. You start with 50 and regain 1 energy every 5 minutes, even while the app is closed. You can also watch an optional rewarded ad to refill your energy completely."],
+      ["Do I have to watch ads?", "No. Ads are never shown unless you choose to watch one. You can wait for your energy to refill instead. If an ad cannot be shown because of a technical problem, such as no connection, the game refills your energy without an ad."],
+      ["Do I need an internet connection?", "You can play offline. An internet connection is only needed to load an optional ad."],
+      ["Where are my game saves kept?", "On your device only. We do not run a game server. Deleting the app deletes the saves. If you use device backups, your operating system may include the app data in them."],
+      ["How can I change my ad privacy choices?", "In regions where the law requires it, Chilipir shows a consent form before requesting ads. Where a privacy options entry point is required, Settings → Ad privacy settings appears in the game and reopens the form. You can also review advertising settings in iOS Settings."],
+      ["How do I report a bug?", "Email us with your iPhone model, your iOS version, the game version and a short description of what happened and what you expected. Screenshots help."]
+    ],
+    "tr": [
+      ["Oynamak için hesap oluşturmam gerekiyor mu?", "Hayır. Hesap, kayıt ya da giriş yoktur. İlerlemen cihazında saklanır."],
+      ["Oyun ücretli mi?", "Hayır. Chilipir ücretsizdir ve uygulama içi satın alma yoktur. İsteğe bağlı ödüllü video reklamı yalnızca sen izlemeyi seçersen gösterir."],
+      ["Enerjim bittiğinde ne yapabilirim?", "Her müşteri görüşmesi 1 enerji harcar. 50 enerjiyle başlarsın ve uygulama kapalıyken bile her 5 dakikada 1 enerji geri gelir. İsteğe bağlı ödüllü reklam izleyerek enerjini tamamen de doldurabilirsin."],
+      ["Reklam izlemek zorunda mıyım?", "Hayır. Sen izlemeyi seçmedikçe reklam gösterilmez. Bunun yerine enerjinin dolmasını bekleyebilirsin. Bağlantı yokluğu gibi teknik bir sorun yüzünden reklam gösterilemezse oyun enerjini reklamsız doldurur."],
+      ["İnternet bağlantısı gerekli mi?", "Çevrimdışı oynayabilirsin. İnternet yalnızca isteğe bağlı reklamı yüklemek için gerekir."],
+      ["Oyun kayıtlarım nerede tutuluyor?", "Yalnızca cihazında. Oyun sunucusu işletmiyoruz. Uygulamayı silmek kayıtları siler. Cihaz yedeği kullanıyorsan işletim sistemi uygulama verisini yedeğe ekleyebilir."],
+      ["Reklam gizlilik tercihlerimi nasıl değiştirebilirim?", "Yasanın gerektirdiği bölgelerde Chilipir reklam istemeden önce bir onay formu gösterir. Gizlilik seçenekleri girişi gereken yerlerde oyunda Ayarlar → Reklam gizliliği ayarları görünür ve formu yeniden açar. Reklam ayarlarını iOS Ayarları'ndan da inceleyebilirsin."],
+      ["Hata bildirimi nasıl yapabilirim?", "Bize iPhone modelini, iOS sürümünü, oyun sürümünü ve ne olduğunu, ne beklediğini kısaca yazarak e-posta gönder. Ekran görüntüsü yardımcı olur."]
+    ]
+  }
+}

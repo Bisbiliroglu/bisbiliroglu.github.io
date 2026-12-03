@@ -1,0 +1,26 @@
+{
+  "_comment": "Tek noktadan site ayarları. null olan alanlar yayın modunda build'i durdurur (yer tutucu yayınlanmaz).",
+  "developer_name": "Barış İşbiliroğlu",
+  "contact_email": "chilipir.game@gmail.com",
+  "legal_address": null,
+  "base_url": "https://bisbiliroglu.github.io",
+  "copyright_year": 2026,
+  "privacy_effective_date": "2026-12-03",
+  "languages": [
+    "en",
+    "tr"
+  ],
+  "default_language": "en",
+  "admob_app_ads_lines": [
+    "google.com, pub-3861466138695064, DIRECT, f08c47fec0942fa0"
+  ],
+  "tagline": {
+    "en": "Small, carefully made mobile games.",
+    "tr": "Küçük, özenle yapılmış mobil oyunlar."
+  },
+  "about": {
+    "en": "An independent game developer making games for iPhone. Every game is built with care for the details: clear rules, readable choices and respect for your time and your privacy.",
+    "tr": "iPhone için oyunlar geliştiren bağımsız bir oyun geliştiricisi. Her oyun ayrıntılara özen gösterilerek yapılır: açık kurallar, okunabilir seçimler, zamanınıza ve gizliliğinize saygı."
+  },
+  "privacy_approved": true
+}
