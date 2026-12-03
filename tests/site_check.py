@@ -48,6 +48,7 @@ for name,p in pages.items():
     ck("width=device-width" in p.meta.get("viewport",""),f"{name}: viewport")
     ck("script" not in p.tags,f"{name}: <script> yok")
     ck("main" in p.tags,f"{name}: <main>")
+    ck("noindex" in p.meta.get("robots",""),f"{name}: noindex meta")
     ck(sum(1 for h in p.headings if h[0]=="h1")==1 or name=="404.html",f"{name}: tek h1")
     for a in p.imgs: ck(bool(a.get("alt")) and bool(a.get("width")),f"{name}: img alt/width {a.get('src')}")
     for t,u in p.res: ck(not re.match(r"https?:|//",u),f"{name}: harici kaynak {u}")

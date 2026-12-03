@@ -1,3 +1,2 @@
 User-agent: *
 Allow: /
-Sitemap: https://bisbiliroglu.github.io/chilipir/sitemap.xml

@@ -62,7 +62,7 @@ def layout(lang, title, desc, body, alt_path, canonical_path, page_class="", noi
            f'<a href="{alt_path[other]}" lang="{other}" hreflang="{other}" aria-label="{E(t["other_lang_label"])}" class="lang">{I18N[other]["lang_name"]}</a>')
     alts = "".join(f'<link rel="alternate" hreflang="{x}" href="{BASE}{alt_path[x]}">' for x in LANGS) if BASE else ""
     canon = f'<link rel="canonical" href="{BASE}{canonical_path}">' if BASE else ""
-    robots = '<meta name="robots" content="noindex">' if noindex else ""
+    robots = '<meta name="robots" content="noindex,nofollow">'  # arama motorlarında çıkmasın (kullanıcı kararı); noindex bayrağı artık hepsi için
     return f'''<!DOCTYPE html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="theme-color" content="#331409">{robots}{canon}{alts}
@@ -166,15 +166,12 @@ for lang in LANGS:
 
 # Kök: dil seçici
 root = f'''<!DOCTYPE html><html lang="{DEF}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(DEV)}</title>
-<meta name="description" content="{E(I18N[DEF]["home_meta"])}"><meta name="theme-color" content="#331409"><link rel="stylesheet" href="{PREFIX}/style.css"><link rel="icon" type="image/png" href="{PREFIX}/assets/chilipir-icon.png"></head>
+<meta name="description" content="{E(I18N[DEF]["home_meta"])}"><meta name="theme-color" content="#331409"><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="{PREFIX}/style.css"><link rel="icon" type="image/png" href="{PREFIX}/assets/chilipir-icon.png"></head>
 <body class="chooser"><main id="main"><h1>{E(DEV)}</h1><p class="lead">{E(L(SITE["tagline"], DEF))}</p><p>{"".join(f'<a class="btn" href="{url(x)}" lang="{x}">{I18N[x]["lang_name"]}</a> ' for x in LANGS)}</p></main></body></html>'''
 write("index.html", root)
 write("404.html", layout(DEF, I18N[DEF]["page_not_found"], I18N[DEF]["not_found_text"], f'<h1>{I18N[DEF]["page_not_found"]}</h1><p>{I18N[DEF]["not_found_text"]}</p><p><a href="{url(DEF)}">{I18N[DEF]["home"]}</a></p>', alt(), url(DEF), noindex=True))
 write("app-ads.txt", "\n".join(SITE["admob_app_ads_lines"]) + "\n")
-write("robots.txt", "User-agent: *\nAllow: /\n" + (f"Sitemap: {BASE}{PREFIX}/sitemap.xml\n" if BASE else ""))
-if BASE:
-    urls = [PREFIX + "/"] + [p for lang in LANGS for p in [url(lang), url(lang, "apps")] + [url(lang, "apps", a["id"], s) if s else url(lang, "apps", a["id"]) for a in APPS for s in ("", "support", "privacy")]]
-    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+write("robots.txt", "User-agent: *\nAllow: /\n")  # Disallow yok: AdMob app-ads.txt tarayıcısı ve noindex meta okunabilsin; sitemap yok
 for p in (SRC / "static").rglob("*"):
     if p.is_file():
         rel = p.relative_to(SRC / "static"); d = OUT / (rel if rel.name == ".nojekyll" else pathlib.Path(PREFIX.lstrip("/")) / rel); d.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(p, d)
