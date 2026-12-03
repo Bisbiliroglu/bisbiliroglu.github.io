@@ -14,12 +14,12 @@ tests/site_check.py      local checks (links, placeholders, parity, app-ads, con
 docs/                    GENERATED site = GitHub Pages source (branch main, folder /docs)
 preview/                 generated preview with sample values (git-ignored, never publish)
 ```
-URLs: `/en/`, `/tr/`, `/{lang}/apps/`, `/{lang}/apps/<id>/`, `/{lang}/apps/<id>/support/`, `/{lang}/apps/<id>/privacy/`, `/app-ads.txt` (host root).
+URLs: everything lives under `/chilipir/` (`site.json` → `site_prefix`): `/chilipir/en/`, `/chilipir/tr/`, `/chilipir/{lang}/apps/<id>/`, `.../support/`, `.../privacy/`. The host root holds only `/app-ads.txt` (+ `robots.txt`, `404.html`, `.nojekyll`); there is no root home page.
 
 ## Run locally
 ```bash
 python3 build.py --preview            # sample values -> preview/
-cd preview && python3 -m http.server 8765   # open http://127.0.0.1:8765/en/
+cd preview && python3 -m http.server 8765   # open http://127.0.0.1:8765/chilipir/en/
 python3 tests/site_check.py preview
 ```
 

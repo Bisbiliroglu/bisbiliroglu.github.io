@@ -53,18 +53,22 @@ for name,p in pages.items():
     for t,u in p.res: ck(not re.match(r"https?:|//",u),f"{name}: harici kaynak {u}")
     for h in p.links:
         if re.match(r"(https?:|mailto:)",h): continue
+        if h.startswith("#"): ck(h[1:] in p.ids,f"{name}: kırık bağ {h}"); continue
         ck(target(h).exists(),f"{name}: kırık bağ {h}")
     txt=" ".join(p.text)
     ck(not re.search(r"\{\{|\[[A-ZİĞÜŞÖÇ_ ]{3,}\]",txt),f"{name}: yer tutucu/şablon kalıntısı")
     ck(not re.search(r"SAHİP İNCELEMESİ|OWNER REVIEW|TASLAK|DRAFT|TODO",txt),f"{name}: dahili not")
 # TR/EN eşitliği
-en={k[3:] for k in pages if k.startswith("en/")}; tr={k[3:] for k in pages if k.startswith("tr/")}
+en={k[12:] for k in pages if k.startswith("chilipir/en/")}; tr={k[12:] for k in pages if k.startswith("chilipir/tr/")}
 ck(en==tr,f"TR/EN sayfa kümesi farklı: {en^tr}")
 for k in en&tr:
-    a,b=pages["en/"+k],pages["tr/"+k]
+    a,b=pages["chilipir/en/"+k],pages["chilipir/tr/"+k]
     ck([h[0] for h in a.headings]==[h[0] for h in b.headings],f"{k}: başlık yapısı TR≠EN")
     ck(a.details==b.details,f"{k}: SSS sayısı TR≠EN")
     ck(len(a.links)==len(b.links),f"{k}: bağ sayısı TR≠EN")
+# kök yalnızca app-ads.txt + teknik dosyalar içerir (kişisel/ana sayfa yok)
+ck(sorted(p.name for p in OUT.iterdir())==sorted([".nojekyll","404.html","app-ads.txt","robots.txt","chilipir"]),"kök içeriği beklenenden farklı")
+ck(not (OUT/"index.html").exists(),"kökte index.html olmamalı")
 # app-ads, robots
 aa=(OUT/"app-ads.txt").read_text().strip().splitlines()
 ck(aa==["google.com, pub-3861466138695064, DIRECT, f08c47fec0942fa0"],"app-ads.txt satırı")

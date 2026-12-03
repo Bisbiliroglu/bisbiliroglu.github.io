@@ -39,6 +39,7 @@ if errors:
     print("YAYIN BUILD'İ DURDURULDU:\n - " + "\n - ".join(errors)); sys.exit(2)
 
 BASE = (SITE.get("base_url") or "").rstrip("/")
+PREFIX = "/" + SITE.get("site_prefix", "chilipir").strip("/")  # tüm sayfalar bu alt yol altında; kökte yalnızca app-ads.txt
 DEV = SITE["developer_name"]
 MAIL = SITE["contact_email"]
 YEAR = SITE["copyright_year"]
@@ -46,7 +47,7 @@ E = html.escape
 
 
 def url(lang, *parts):
-    p = "/".join(["", lang] + [x for x in parts if x]) + "/"
+    p = PREFIX + "/" + "/".join([lang] + [x for x in parts if x]) + "/"
     return p
 
 
@@ -65,7 +66,7 @@ def layout(lang, title, desc, body, alt_path, canonical_path, page_class="", noi
     return f'''<!DOCTYPE html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><meta name="theme-color" content="#331409">{robots}{canon}{alts}
-<link rel="stylesheet" href="/style.css"><link rel="icon" type="image/png" href="/assets/chilipir-icon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"></head>
+<link rel="stylesheet" href="{PREFIX}/style.css"><link rel="icon" type="image/png" href="{PREFIX}/assets/chilipir-icon.png"><link rel="apple-touch-icon" href="{PREFIX}/assets/apple-touch-icon.png"></head>
 <body class="{page_class}"><a class="skip" href="#main">{t["skip"]}</a>
 <header><div class="bar"><a class="brand" href="{url(lang)}">{E(DEV)}</a><nav aria-label="{E(t["nav"])}">{nav}</nav></div></header>
 <main id="main">{body}</main>
@@ -94,8 +95,11 @@ def md_to_html(md):
     return "\n".join(out)
 
 
+ROOT_FILES = ("app-ads.txt", "robots.txt", "404.html", ".nojekyll")
+
+
 def write(rel, content):
-    p = OUT / rel
+    p = OUT / (rel if rel in ROOT_FILES else PREFIX.lstrip("/") + "/" + rel)
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(content)
 
@@ -113,7 +117,7 @@ def badge(app, lang):
 
 def app_card(app, lang):
     t = I18N[lang]
-    return (f'<article class="card app"><img src="/{app["icon"]}" width="96" height="96" alt="{E(app["name"])} icon">'
+    return (f'<article class="card app"><img src="{PREFIX}/{app["icon"]}" width="96" height="96" alt="{E(app["name"])} icon">'
             f'<div><h3><a href="{url(lang, "apps", app["id"])}">{E(app["name"])}</a></h3><p>{E(L(app["tagline"], lang))}</p>'
             f'<p class="muted">{E(L(app["summary"], lang))}</p><p>{badge(app, lang)}</p></div></article>')
 
@@ -132,7 +136,7 @@ for lang in LANGS:
         aid, name = app["id"], app["name"]
         feats = "".join(f"<li><h3>{E(h)}</h3><p>{E(d)}</p></li>" for h, d in L(app["features"], lang))
         notes = "".join(f"<li>{E(n)}</li>" for n in L(app["notes"], lang))
-        body = (f'<section class="hero app-hero"><img src="/{app["icon"]}" width="128" height="128" alt="{E(name)} icon">'
+        body = (f'<section class="hero app-hero"><img src="{PREFIX}/{app["icon"]}" width="128" height="128" alt="{E(name)} icon">'
                 f'<div><h1>{E(name)}</h1><p class="lead">{E(L(app["tagline"], lang))}</p><p>{badge(app, lang)}</p></div></section>'
                 f'<section><p>{E(L(app["lead"], lang))}</p></section>'
                 f'<section><h2>{t["features"]}</h2><ul class="features">{feats}</ul></section>'
@@ -162,16 +166,16 @@ for lang in LANGS:
 
 # Kök: dil seçici
 root = f'''<!DOCTYPE html><html lang="{DEF}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(DEV)}</title>
-<meta name="description" content="{E(I18N[DEF]["home_meta"])}"><meta name="theme-color" content="#331409"><link rel="stylesheet" href="/style.css"><link rel="icon" type="image/png" href="/assets/chilipir-icon.png"></head>
+<meta name="description" content="{E(I18N[DEF]["home_meta"])}"><meta name="theme-color" content="#331409"><link rel="stylesheet" href="{PREFIX}/style.css"><link rel="icon" type="image/png" href="{PREFIX}/assets/chilipir-icon.png"></head>
 <body class="chooser"><main id="main"><h1>{E(DEV)}</h1><p class="lead">{E(L(SITE["tagline"], DEF))}</p><p>{"".join(f'<a class="btn" href="{url(x)}" lang="{x}">{I18N[x]["lang_name"]}</a> ' for x in LANGS)}</p></main></body></html>'''
 write("index.html", root)
 write("404.html", layout(DEF, I18N[DEF]["page_not_found"], I18N[DEF]["not_found_text"], f'<h1>{I18N[DEF]["page_not_found"]}</h1><p>{I18N[DEF]["not_found_text"]}</p><p><a href="{url(DEF)}">{I18N[DEF]["home"]}</a></p>', alt(), url(DEF), noindex=True))
 write("app-ads.txt", "\n".join(SITE["admob_app_ads_lines"]) + "\n")
-write("robots.txt", "User-agent: *\nAllow: /\n" + (f"Sitemap: {BASE}/sitemap.xml\n" if BASE else ""))
+write("robots.txt", "User-agent: *\nAllow: /\n" + (f"Sitemap: {BASE}{PREFIX}/sitemap.xml\n" if BASE else ""))
 if BASE:
-    urls = ["/"] + [p for lang in LANGS for p in [url(lang), url(lang, "apps")] + [url(lang, "apps", a["id"], s) if s else url(lang, "apps", a["id"]) for a in APPS for s in ("", "support", "privacy")]]
+    urls = [PREFIX + "/"] + [p for lang in LANGS for p in [url(lang), url(lang, "apps")] + [url(lang, "apps", a["id"], s) if s else url(lang, "apps", a["id"]) for a in APPS for s in ("", "support", "privacy")]]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
 for p in (SRC / "static").rglob("*"):
     if p.is_file():
-        d = OUT / p.relative_to(SRC / "static"); d.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(p, d)
+        rel = p.relative_to(SRC / "static"); d = OUT / (rel if rel.name == ".nojekyll" else pathlib.Path(PREFIX.lstrip("/")) / rel); d.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(p, d)
 print(("ÖNİZLEME" if PREVIEW else "YAYIN"), "üretildi ->", OUT.name, "|", sum(1 for _ in OUT.rglob("*.html")), "html")
