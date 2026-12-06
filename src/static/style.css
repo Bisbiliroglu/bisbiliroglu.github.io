@@ -24,6 +24,7 @@ h3{font-size:1.1rem;margin:0 0 .2em}
 .app-hero{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap}
 .app-hero img,.app img{border-radius:22%;border:3px solid var(--ink);flex:none;background:var(--paper)}
 .card{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:1.1rem 1.3rem;margin:1rem 0}
+.card>h2:first-child{margin-top:0}
 .app{display:flex;gap:1.1rem;align-items:flex-start}
 .app p{margin:.25em 0}
 .app h3 a{color:var(--ink);text-decoration:none}.app h3 a:hover{text-decoration:underline}
@@ -33,7 +34,7 @@ h3{font-size:1.1rem;margin:0 0 .2em}
 .btn.alt{background:transparent}
 .btn.alt:hover{background:var(--paper)}
 .links{margin-top:2rem}
-.features{list-style:none;padding:0;display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.features{list-style:none;padding:0;display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}
 .features li{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:.9rem 1.1rem}
 .features p{margin:.2em 0 0}
 details{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:.2rem 1rem;margin:.6rem 0}
@@ -47,3 +48,4 @@ footer a{color:var(--gold)}
 .chooser main{padding:2rem 1.2rem}
 @media (max-width:30rem){body{font-size:17px}.app{flex-direction:column}.bar{padding:.8rem 1rem}}
 @media (prefers-reduced-motion:no-preference){.btn{transition:background .15s}}
+footer a:focus-visible{outline-color:var(--gold)}

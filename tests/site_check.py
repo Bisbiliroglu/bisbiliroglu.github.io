@@ -59,6 +59,13 @@ for name,p in pages.items():
     txt=" ".join(p.text)
     ck(not re.search(r"\{\{|\[[A-ZİĞÜŞÖÇ_ ]{3,}\]",txt),f"{name}: yer tutucu/şablon kalıntısı")
     ck(not re.search(r"SAHİP İNCELEMESİ|OWNER REVIEW|TASLAK|DRAFT|TODO",txt),f"{name}: dahili not")
+# yayın durumu ifadesi yok; mağaza bağlantısı yalnız etkinse
+APP=json.loads((R/"src/apps/chilipir/app.json").read_text())
+STATUS=r"(?i)yakında|henüz yayınlanma|yayında|şimdi indir|app store'dan indir|coming soon|available now|\breleased\b|download now|download on|not yet (released|available)"
+for f in OUT.rglob("*.html"):
+    raw=f.read_text(); n=f.relative_to(OUT).as_posix()
+    ck(not re.search(STATUS,raw),f"{n}: yayın durumu ifadesi")
+    ck(APP.get("app_store_link_enabled") or "apps.apple.com" not in raw,f"{n}: etkin olmayan mağaza bağlantısı")
 # TR/EN eşitliği
 en={k[12:] for k in pages if k.startswith("chilipir/en/")}; tr={k[12:] for k in pages if k.startswith("chilipir/tr/")}
 ck(en==tr,f"TR/EN sayfa kümesi farklı: {en^tr}")

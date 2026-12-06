@@ -22,11 +22,10 @@ APPS = [json.loads(p.read_text()) for p in sorted((SRC / "apps").glob("*/app.jso
 if PREVIEW:  # yalnız yerel önizleme; yayın modunda KULLANILMAZ
     SITE.setdefault("_p", True)
     for k, v in {"developer_name": "Studio Name", "contact_email": "contact@example.com",
-                 "privacy_effective_date": "1 January 2027", "base_url": "https://example.github.io"}.items():
+                 "base_url": "https://example.github.io"}.items():
         SITE[k] = SITE.get(k) or v
 
-if OUT.name in ("docs", "preview") and OUT.parent == R and OUT.exists():
-    shutil.rmtree(OUT)  # eski dosya kalmasın (tekrarlanabilir üretim)
+PREVIEW_DATE = {"en": "to be set at publication", "tr": "yayın sırasında belirlenecek"}  # yalnız önizleme
 
 errors = []
 if not PREVIEW:
@@ -37,6 +36,9 @@ if not PREVIEW:
         errors.append("site.json: privacy_approved=false (gizlilik politikaları kullanıcı incelemesinden geçmedi)")
 if errors:
     print("YAYIN BUILD'İ DURDURULDU:\n - " + "\n - ".join(errors)); sys.exit(2)
+
+if OUT.name in ("docs", "preview") and OUT.parent == R and OUT.exists():
+    shutil.rmtree(OUT)  # eski dosya kalmasın (tekrarlanabilir üretim)
 
 BASE = (SITE.get("base_url") or "").rstrip("/")
 PREFIX = "/" + SITE.get("site_prefix", "chilipir").strip("/")  # tüm sayfalar bu alt yol altında; kökte yalnızca app-ads.txt
@@ -59,7 +61,7 @@ def layout(lang, title, desc, body, alt_path, canonical_path, page_class="", noi
     t = I18N[lang]
     other = [x for x in LANGS if x != lang][0]
     nav = (f'<a href="{url(lang, "apps", APPS[0]["id"], "support")}">{t["support"]}</a><a href="{url(lang, "apps", APPS[0]["id"], "privacy")}">{t["privacy"]}</a>'
-           f'<a href="{alt_path[other]}" lang="{other}" hreflang="{other}" aria-label="{E(t["other_lang_label"])}" class="lang">{I18N[other]["lang_name"]}</a>')
+           f'<a href="{alt_path[other]}" lang="{other}" hreflang="{other}" class="lang">{I18N[other]["lang_name"]}</a>')
     alts = "".join(f'<link rel="alternate" hreflang="{x}" href="{BASE}{alt_path[x]}">' for x in LANGS) if BASE else ""
     canon = f'<link rel="canonical" href="{BASE}{canonical_path}">' if BASE else ""
     robots = '<meta name="robots" content="noindex,nofollow">'  # arama motorlarında çıkmasın (kullanıcı kararı); noindex bayrağı artık hepsi için
@@ -109,17 +111,18 @@ def alt(*parts):
 
 
 def badge(app, lang):
-    t = I18N[lang]
-    if app.get("store_url"):
-        return f'<a class="btn" href="{E(app["store_url"])}" rel="noopener">{t["on_store"]}</a>'
-    return f'<span class="pill" role="status">{t["coming_soon"]}</span>'
+    """App Store bağlantısı yalnız açıkça etkinleştirilince; aksi hâlde yayın durumu hakkında hiçbir şey yazılmaz."""
+    if not app.get("app_store_link_enabled"):
+        return ""
+    href = f'https://apps.apple.com/app/id{app["app_store_id"]}'
+    return f'<p><a class="btn" href="{E(href)}" rel="noopener">{I18N[lang]["store_link"]}</a></p>'
 
 
 def app_card(app, lang):
     t = I18N[lang]
     return (f'<article class="card app"><img src="{PREFIX}/{app["icon"]}" width="96" height="96" alt="{E(app["name"])} icon">'
-            f'<div><h3><a href="{url(lang, "apps", app["id"])}">{E(app["name"])}</a></h3><p>{E(L(app["tagline"], lang))}</p>'
-            f'<p class="muted">{E(L(app["summary"], lang))}</p><p>{badge(app, lang)}</p></div></article>')
+            f'<div><h2><a href="{url(lang, "apps", app["id"])}">{E(app["name"])}</a></h2><p>{E(L(app["tagline"], lang))}</p>'
+            f'<p class="muted">{E(L(app["summary"], lang))}</p>{badge(app, lang)}</div></article>')
 
 
 for lang in LANGS:
@@ -132,7 +135,7 @@ for lang in LANGS:
         feats = "".join(f"<li><h3>{E(h)}</h3><p>{E(d)}</p></li>" for h, d in L(app["features"], lang))
         notes = "".join(f"<li>{E(n)}</li>" for n in L(app["notes"], lang))
         body = (f'<section class="hero app-hero"><img src="{PREFIX}/{app["icon"]}" width="128" height="128" alt="{E(name)} icon">'
-                f'<div><h1>{E(name)}</h1><p class="lead">{E(L(app["tagline"], lang))}</p><p>{badge(app, lang)}</p></div></section>'
+                f'<div><h1>{E(name)}</h1><p class="lead">{E(L(app["tagline"], lang))}</p>{badge(app, lang)}</div></section>'
                 f'<section><p>{E(L(app["lead"], lang))}</p></section>'
                 f'<section><h2>{t["features"]}</h2><ul class="features">{feats}</ul></section>'
                 f'<section><h2>{t["good_to_know"]}</h2><ul>{notes}</ul><p>{E(L(app["languages"], lang))}</p></section>'
@@ -154,7 +157,7 @@ for lang in LANGS:
         la = f"\n{SITE['legal_address']}" if SITE.get("legal_address") else ""
         vals = {"developer_name": DEV, "contact_email": MAIL, "privacy_effective_date": SITE["privacy_effective_date"], "legal_address_suffix": f" · {SITE['legal_address']}" if SITE.get("legal_address") else ""}
         for k, v in vals.items():
-            md = md.replace("{{" + k + "}}", v)
+            md = md.replace("{{" + k + "}}", PREVIEW_DATE[lang] if v is None else v)
         if "{{" in md or re.search(r"\[[^\]]+\]", md):
             if not PREVIEW:
                 print("YAYIN BUILD'İ DURDURULDU: gizlilik metninde çözülmemiş yer tutucu", aid, lang); sys.exit(2)

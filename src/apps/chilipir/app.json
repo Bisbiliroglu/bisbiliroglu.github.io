@@ -1,10 +1,11 @@
 {
   "id": "chilipir",
   "name": "Chilipir",
-  "status": "coming_soon",
-  "store_url": null,
   "icon": "assets/chilipir-icon-512.png",
-  "platform": {"en": "iPhone", "tr": "iPhone"},
+  "platform": {
+    "en": "iPhone",
+    "tr": "iPhone"
+  },
   "tagline": {
     "en": "Haggle. Appraise. Deal.",
     "tr": "Pazarlık et. Değerle. Anlaş."
@@ -14,51 +15,135 @@
     "tr": "İkinci el bir dükkân işlet, her müşteriyi oku ve karar ver: anlaşmayı kabul mü, şansını zorlamak mı?"
   },
   "lead": {
-    "en": "Chilipir is a haggling game where every customer is a puzzle. Buy low, sell high and learn to read the person across the counter.",
-    "tr": "Chilipir, her müşterinin bir bulmaca olduğu bir pazarlık oyunudur. Ucuza al, pahalıya sat ve tezgâhın karşısındaki kişiyi okumayı öğren."
+    "en": "Chilipir is a second-hand shop management game where you haggle, trade and grow your own business.",
+    "tr": "Chilipir, pazarlık yaparak kendi ikinci el dükkânını büyüttüğün bir yönetim oyunudur."
   },
   "features": {
     "en": [
-      ["Haggle for every price", "Make offers, watch the reactions and decide when to take the deal and when to PUSH. Push too hard and the customer may walk away."],
-      ["Appraise with care", "Condition, authenticity and market value are never handed to you. Inspect each item and avoid the fakes."],
-      ["Grow your shop", "Pay the weekly rent, build your reputation, sharpen your skills and unlock achievements."],
-      ["Play your way", "Free to play, single-player, short sessions, 12 languages. No account needed."]
+      [
+        "Haggle for every price",
+        "Make offers, watch the customer's face and decide: take the deal, or PUSH for a better price and risk losing it."
+      ],
+      [
+        "Know what you are buying",
+        "Value and condition are estimates, goods can hide defects and not everything is genuine. Appraise before you pay."
+      ],
+      [
+        "Grow your shop",
+        "Pay the weekly rent, build your reputation and grow through five shops, from a garage stall to a city boutique."
+      ],
+      [
+        "Build your own strategy",
+        "47 items, six ability cards and 42 achievements. Your first win unlocks Endless Mode for later games."
+      ]
     ],
     "tr": [
-      ["Her fiyat için pazarlık et", "Teklif ver, tepkileri izle; ne zaman anlaşacağına, ne zaman PUSH yapacağına karar ver. Fazla zorlarsan müşteri gidebilir."],
-      ["Dikkatle değerle", "Durum, orijinallik ve piyasa değeri sana hazır verilmez. Eşyayı incele, sahtelerden kaçın."],
-      ["Dükkânını büyüt", "Haftalık kirayı öde, itibar kazan, becerilerini geliştir ve başarımları aç."],
-      ["Senin tarzında oyna", "Ücretsiz, tek oyunculu, kısa oturumlar, 12 dil. Hesap gerekmez."]
+      [
+        "Her fiyat için pazarlık et",
+        "Teklif ver, müşterinin yüz ifadesini izle ve karar ver: anlaş ya da daha iyi bir fiyat için BİRAZ DAHA zorla ve anlaşmayı kaybetmeyi göze al."
+      ],
+      [
+        "Ne aldığını bil",
+        "Değer ve kondisyon tahmindir, ürünlerde gizli kusur olabilir ve her şey gerçek değildir. Parayı vermeden önce ekspertiz yap."
+      ],
+      [
+        "Dükkânını büyüt",
+        "Haftalık kirayı öde, itibar kazan ve garaj tezgâhından şehir butiğine uzanan beş dükkânda ilerle."
+      ],
+      [
+        "Kendi stratejini kur",
+        "47 ürün, altı Yetenek Kartı ve 42 Başarım. İlk zaferin sonraki oyunlar için Sonsuz Mod'u açar."
+      ]
     ]
   },
   "notes": {
-    "en": ["Free to play with no in-app purchases.", "No real-money gambling and no real-money prizes: all money in the game is make-believe.", "An optional rewarded video ad can refill your energy when you choose to watch one. There are no banner or forced ads."],
-    "tr": ["Ücretsizdir, uygulama içi satın alma yoktur.", "Gerçek para ile şans oyunu ve gerçek para ödülü yoktur: oyundaki tüm para hayalidir.", "Sen izlemeyi seçtiğinde, isteğe bağlı ödüllü video reklam enerjini doldurabilir. Banner ya da zorunlu reklam yoktur."]
+    "en": [
+      "Single player, no account needed.",
+      "Free to play, no in-app purchases, no subscriptions.",
+      "No real-money gambling and no real-money prizes: all money in the game is make-believe.",
+      "An optional rewarded video ad can refill your energy when you choose to watch one. There are no banner or forced ads."
+    ],
+    "tr": [
+      "Tek oyunculu, hesap gerekmez.",
+      "Ücretsiz; uygulama içi satın alma ve abonelik yok.",
+      "Gerçek para ile şans oyunu ve gerçek para ödülü yoktur: oyundaki tüm para hayalidir.",
+      "Sen izlemeyi seçtiğinde, isteğe bağlı ödüllü video reklam enerjini doldurabilir. Banner ya da zorunlu reklam yoktur."
+    ]
   },
   "languages": {
-    "en": "Available in 12 languages: Turkish, English, Simplified and Traditional Chinese, Japanese, Korean, Brazilian Portuguese, Spanish (Latin America and Spain), German, French and Italian.",
+    "en": "12 languages: Turkish, English, Simplified and Traditional Chinese, Japanese, Korean, Brazilian Portuguese, Spanish (Latin America and Spain), German, French and Italian.",
     "tr": "12 dilde: Türkçe, İngilizce, Basitleştirilmiş ve Geleneksel Çince, Japonca, Korece, Brezilya Portekizcesi, İspanyolca (Latin Amerika ve İspanya), Almanca, Fransızca ve İtalyanca."
   },
   "faq": {
     "en": [
-      ["Do I need an account to play?", "No. There is no account, sign-up or login. Your progress is saved on your device."],
-      ["Is the game paid?", "No. Chilipir is free and has no in-app purchases. It shows an optional rewarded video ad only if you choose to watch one."],
-      ["What can I do when my energy runs out?", "Each customer interview uses 1 energy. You start with 50 and regain 1 energy every 5 minutes, even while the app is closed. You can also watch an optional rewarded ad to refill your energy completely."],
-      ["Do I have to watch ads?", "No. Ads are never shown unless you choose to watch one. You can wait for your energy to refill instead. If an ad cannot be shown because of a technical problem, such as no connection, the game refills your energy without an ad."],
-      ["Do I need an internet connection?", "You can play offline. An internet connection is only needed to load an optional ad."],
-      ["Where are my game saves kept?", "On your device only. We do not run a game server. Deleting the app deletes the saves. If you use device backups, your operating system may include the app data in them."],
-      ["How can I change my ad privacy choices?", "In regions where the law requires it, Chilipir shows a consent form before requesting ads. Where a privacy options entry point is required, Settings → Ad privacy settings appears in the game and reopens the form. You can also review advertising settings in iOS Settings."],
-      ["How do I report a bug?", "Email us with your iPhone model, your iOS version, the game version and a short description of what happened and what you expected. Screenshots help."]
+      [
+        "Do I need an account to play?",
+        "No. There is no account, sign-up or login. Your progress is saved on your device."
+      ],
+      [
+        "Is the game paid?",
+        "No. Chilipir is free and has no in-app purchases. It shows an optional rewarded video ad only if you choose to watch one."
+      ],
+      [
+        "What can I do when my energy runs out?",
+        "Each completed negotiation uses 1 energy; customers who only look around and leave cost nothing. You can store up to 50 and regain 1 every 5 minutes, even while the app is closed. Starting a new game does not restore energy. You can also watch an optional rewarded ad to fill it completely."
+      ],
+      [
+        "Do I have to watch ads?",
+        "No. Ads are never shown unless you choose to watch one; you can wait for energy to come back instead. If ads can be offered under your privacy and consent status and the ad cannot start because of a technical, connection, configuration or other error (no connection, no available ad, an ad blocker), your energy is refilled for free. Closing an ad after it started gives no reward; giving up before it starts, an unknown outcome, or ads that cannot be offered because of privacy or consent status give no free refill."
+      ],
+      [
+        "Do I need an internet connection?",
+        "The game itself plays offline. Google's consent check uses the internet when the app opens, and an optional ad needs a connection to load."
+      ],
+      [
+        "Where are my game saves kept?",
+        "On your device only. We do not run a game server. Deleting the app deletes the saves. If you use device backups, your operating system may include the app data in them."
+      ],
+      [
+        "How can I change my ad privacy choices?",
+        "Tracking permission: iOS Settings → Privacy & Security → Tracking, or Settings → Chilipir. Where a consent form applies (it may appear when the app opens), you can reopen it in the game under Settings → Ad privacy settings. Apple's tracking prompt is shown the first time you ask to watch an ad, if ads can be requested. Refusing tracking does not change the reward; ads may still be shown without personalization."
+      ],
+      [
+        "How do I report a bug?",
+        "Email us with your iPhone model, your iOS version, the game version and a short description of what happened and what you expected. Screenshots help."
+      ]
     ],
     "tr": [
-      ["Oynamak için hesap oluşturmam gerekiyor mu?", "Hayır. Hesap, kayıt ya da giriş yoktur. İlerlemen cihazında saklanır."],
-      ["Oyun ücretli mi?", "Hayır. Chilipir ücretsizdir ve uygulama içi satın alma yoktur. İsteğe bağlı ödüllü video reklamı yalnızca sen izlemeyi seçersen gösterir."],
-      ["Enerjim bittiğinde ne yapabilirim?", "Her müşteri görüşmesi 1 enerji harcar. 50 enerjiyle başlarsın ve uygulama kapalıyken bile her 5 dakikada 1 enerji geri gelir. İsteğe bağlı ödüllü reklam izleyerek enerjini tamamen de doldurabilirsin."],
-      ["Reklam izlemek zorunda mıyım?", "Hayır. Sen izlemeyi seçmedikçe reklam gösterilmez. Bunun yerine enerjinin dolmasını bekleyebilirsin. Bağlantı yokluğu gibi teknik bir sorun yüzünden reklam gösterilemezse oyun enerjini reklamsız doldurur."],
-      ["İnternet bağlantısı gerekli mi?", "Çevrimdışı oynayabilirsin. İnternet yalnızca isteğe bağlı reklamı yüklemek için gerekir."],
-      ["Oyun kayıtlarım nerede tutuluyor?", "Yalnızca cihazında. Oyun sunucusu işletmiyoruz. Uygulamayı silmek kayıtları siler. Cihaz yedeği kullanıyorsan işletim sistemi uygulama verisini yedeğe ekleyebilir."],
-      ["Reklam gizlilik tercihlerimi nasıl değiştirebilirim?", "Yasanın gerektirdiği bölgelerde Chilipir reklam istemeden önce bir onay formu gösterir. Gizlilik seçenekleri girişi gereken yerlerde oyunda Ayarlar → Reklam gizliliği ayarları görünür ve formu yeniden açar. Reklam ayarlarını iOS Ayarları'ndan da inceleyebilirsin."],
-      ["Hata bildirimi nasıl yapabilirim?", "Bize iPhone modelini, iOS sürümünü, oyun sürümünü ve ne olduğunu, ne beklediğini kısaca yazarak e-posta gönder. Ekran görüntüsü yardımcı olur."]
+      [
+        "Oynamak için hesap oluşturmam gerekiyor mu?",
+        "Hayır. Hesap, kayıt ya da giriş yoktur. İlerlemen cihazında saklanır."
+      ],
+      [
+        "Oyun ücretli mi?",
+        "Hayır. Chilipir ücretsizdir ve uygulama içi satın alma yoktur. İsteğe bağlı ödüllü video reklamı yalnızca sen izlemeyi seçersen gösterir."
+      ],
+      [
+        "Enerjim bittiğinde ne yapabilirim?",
+        "Tamamlanan her müşteri görüşmesi 1 enerji harcar; yalnızca bakıp çıkan müşteriler harcamaz. En fazla 50 enerjin olabilir ve uygulama kapalıyken bile her 5 dakikada 1 enerji geri gelir. Yeni oyuna başlamak enerjiyi doldurmaz. İsteğe bağlı ödüllü reklam izleyerek tamamen de doldurabilirsin."
+      ],
+      [
+        "Reklam izlemek zorunda mıyım?",
+        "Hayır. Sen izlemeyi seçmedikçe reklam gösterilmez; bunun yerine enerjinin dolmasını bekleyebilirsin. Gizlilik ve onay durumuna göre reklam sunulabiliyorken teknik, bağlantı, yapılandırma veya başka bir hata yüzünden reklam başlayamazsa (bağlantı yok, reklam bulunamadı, reklam engelleyici) enerjin ücretsiz doldurulur. Başladıktan sonra kapatılan reklam ödül vermez; başlamadan vazgeçmek, sonucu belirsiz kalmak veya gizlilik/onay durumu nedeniyle reklam sunulamaması ücretsiz doluş vermez."
+      ],
+      [
+        "İnternet bağlantısı gerekli mi?",
+        "Oyunun kendisi çevrimdışı oynanır. Google'ın onay denetimi uygulama açılışında internet kullanır; isteğe bağlı reklamın yüklenmesi için de bağlantı gerekir."
+      ],
+      [
+        "Oyun kayıtlarım nerede tutuluyor?",
+        "Yalnızca cihazında. Oyun sunucusu işletmiyoruz. Uygulamayı silmek kayıtları siler. Cihaz yedeği kullanıyorsan işletim sistemi uygulama verisini yedeğe ekleyebilir."
+      ],
+      [
+        "Reklam gizlilik tercihlerimi nasıl değiştirebilirim?",
+        "İzleme izni: iOS Ayarlar → Gizlilik ve Güvenlik → İzleme ya da Ayarlar → Chilipir. Onay formunun geçerli olduğu yerlerde (form uygulama açılışında görünebilir) formu oyunda Ayarlar → Reklam gizliliği ayarları ile yeniden açabilirsin. Apple'ın izleme izni penceresi, reklam istenebiliyorsa, ilk kez reklam izlemek istediğinde gösterilir. İzlemeyi reddetmek ödülü değiştirmez; kişiselleştirmesiz reklam gösterilebilir."
+      ],
+      [
+        "Hata bildirimi nasıl yapabilirim?",
+        "Bize iPhone modelini, iOS sürümünü, oyun sürümünü ve ne olduğunu, ne beklediğini kısaca yazarak e-posta gönder. Ekran görüntüsü yardımcı olur."
+      ]
     ]
-  }
+  },
+  "app_store_id": "6843329401",
+  "app_store_link_enabled": false
 }

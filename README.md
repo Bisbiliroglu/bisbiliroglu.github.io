@@ -6,7 +6,7 @@ Static, bilingual (EN/TR) developer website for GitHub Pages. No JavaScript, no 
 ```
 src/site.json            developer name, contact e-mail, base URL, copyright year, app-ads lines, approval flag
 src/i18n.json            UI strings (EN/TR)
-src/apps/<id>/app.json   one file per app: names, texts (EN/TR), features, FAQ, store URL, status
+src/apps/<id>/app.json   one file per app: names, texts (EN/TR), features, FAQ, App Store ID and link switch
 src/apps/<id>/privacy.{en,tr}.md   privacy policy sources ({{developer_name}}, {{contact_email}}, {{privacy_effective_date}})
 src/static/              style.css, assets/, .nojekyll (copied as-is)
 build.py                 generator
@@ -38,7 +38,7 @@ The publish build **refuses to run** while any required value is empty or a plac
 Edit `src/apps/<id>/privacy.<lang>.md` (both languages together), update `privacy_effective_date` in `site.json`, rebuild.
 
 ## Add the App Store link
-Set `"store_url"` in `src/apps/<id>/app.json`; the "Coming soon" label becomes a download button. Rebuild.
+The site says nothing about release status. When the App Store page is live, set `"app_store_link_enabled": true` in `src/apps/<id>/app.json` (the link is built from `app_store_id`) and rebuild.
 
 ## app-ads.txt
 Lines live in `site.json` → `admob_app_ads_lines` and are written to `/app-ads.txt` (host root). Compare them with the snippet in the AdMob console (Apps → app-ads.txt) before publishing. Google reads it from `https://<host>/app-ads.txt` using the host of the Marketing URL entered in App Store Connect.

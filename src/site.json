@@ -5,7 +5,7 @@
   "legal_address": null,
   "base_url": "https://bisbiliroglu.github.io",
   "copyright_year": 2026,
-  "privacy_effective_date": "2026-12-03",
+  "privacy_effective_date": null,
   "languages": [
     "en",
     "tr"
@@ -22,5 +22,5 @@
     "en": "An independent game developer making games for iPhone. Every game is built with care for the details: clear rules, readable choices and respect for your time and your privacy.",
     "tr": "iPhone için oyunlar geliştiren bağımsız bir oyun geliştiricisi. Her oyun ayrıntılara özen gösterilerek yapılır: açık kurallar, okunabilir seçimler, zamanınıza ve gizliliğinize saygı."
   },
-  "privacy_approved": true
+  "privacy_approved": false
 }
