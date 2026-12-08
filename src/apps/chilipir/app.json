@@ -90,7 +90,7 @@
       ],
       [
         "Do I have to watch ads?",
-        "No. Ads are never shown unless you choose to watch one; you can wait for energy to come back instead. If ads can be offered under your privacy and consent status and the ad cannot start because of a technical, connection, configuration or other error (no connection, no available ad, an ad blocker), your energy is refilled for free. Closing an ad after it started gives no reward; giving up before it starts, an unknown outcome, or ads that cannot be offered because of privacy or consent status give no free refill."
+        "No. Ads are never shown unless you choose to watch one; you can wait for energy to come back instead. If the ad cannot start because of a technical, connection, configuration or other error (no connection, no available ad, an ad blocker), or because ads cannot be offered under your privacy and consent status, no ad is shown and your energy is refilled for free. Closing an ad after it started gives no reward; giving up before it starts or an unknown outcome gives no free refill."
       ],
       [
         "Do I need an internet connection?",
@@ -124,7 +124,7 @@
       ],
       [
         "Reklam izlemek zorunda mıyım?",
-        "Hayır. Sen izlemeyi seçmedikçe reklam gösterilmez; bunun yerine enerjinin dolmasını bekleyebilirsin. Gizlilik ve onay durumuna göre reklam sunulabiliyorken teknik, bağlantı, yapılandırma veya başka bir hata yüzünden reklam başlayamazsa (bağlantı yok, reklam bulunamadı, reklam engelleyici) enerjin ücretsiz doldurulur. Başladıktan sonra kapatılan reklam ödül vermez; başlamadan vazgeçmek, sonucu belirsiz kalmak veya gizlilik/onay durumu nedeniyle reklam sunulamaması ücretsiz doluş vermez."
+        "Hayır. Sen izlemeyi seçmedikçe reklam gösterilmez; bunun yerine enerjinin dolmasını bekleyebilirsin. Teknik, bağlantı, yapılandırma veya başka bir hata yüzünden (bağlantı yok, reklam bulunamadı, reklam engelleyici) ya da gizlilik/onay durumun nedeniyle reklam sunulamadığı için reklam başlayamazsa reklam gösterilmez ve enerjin ücretsiz doldurulur. Başladıktan sonra kapatılan reklam ödül vermez; başlamadan vazgeçmek veya sonucu belirsiz kalmak ücretsiz doluş vermez."
       ],
       [
         "İnternet bağlantısı gerekli mi?",
